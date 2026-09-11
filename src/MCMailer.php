@@ -24,7 +24,7 @@ class MCMailer
      */
     protected $environmentId = '';
     /**
-     * @var \GuzzleHttp\Client
+     * @var \GuzzleHttp\ClientInterface
      */
     protected $guzzle;
 
@@ -123,7 +123,7 @@ class MCMailer
     /**
      * Convert params to multipart format
      */
-    protected function paramsToMultipart(array $params, string $prefix = '')
+    public function paramsToMultipart(array $params, string $prefix = '')
     {
         $multipart = [];
 
@@ -141,5 +141,15 @@ class MCMailer
         }
 
         return $multipart;
+    }
+
+    public function getClient()
+    {
+        return $this->guzzle;
+    }
+
+    public function setClient(\GuzzleHttp\ClientInterface $client)
+    {
+        $this->guzzle = $client;
     }
 }
