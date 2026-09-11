@@ -2,8 +2,6 @@
 
 namespace MCMailer;
 
-use GuzzleHttp\Psr7\Request;
-
 class MCMailer
 {
     /**
@@ -30,7 +28,7 @@ class MCMailer
      */
     protected $guzzle;
 
-    public function __construct($apiKey, $tenantId, $environmentId)
+    public function __construct(string $apiKey, string $tenantId, string $environmentId)
     {
         $this->apiKey = $apiKey;
         $this->tenantId = $tenantId;
@@ -57,18 +55,27 @@ class MCMailer
         ], $files);
     }
 
-    /*public function sendRaw($email, $subject, $html, $params = [], $plainText = '', $files = [])
+    /**
+     * Send an email
+     * 
+     * @param string $email
+     * @param string $subject
+     * @param string $html
+     * @param string $textPlain
+     * @param array $files Format: [['name' => 'filename.pdf', 'path' => '/path/to/file.pdf']] or [['name' => 'filename.pdf', 'content' => '...']] or [\SplFileInfo]
+     * @return mixed
+     */
+    public function sendRaw($email, $subject, $html, $textPlain = '', $files = [])
     {
-        return $this->generateRequest('POST', 'api/send-raw', [
+        return $this->generateRequest('POST', 'v2/emails/raws', [
             'email' => $email,
             'subject' => $subject,
             'html' => $html,
-            'vars' => $params,
-            'plain_text' => $plainText
+            'text_plain' => $textPlain
         ], $files);
-    }*/
+    }
 
-    protected function generateRequest($method, $path, $params = null, $files = [])
+    protected function generateRequest(string $method, string $path, array $params = [], array $files = [])
     {
         // Convert params to multipart
         $multipart = $this->paramsToMultipart($params);
@@ -116,7 +123,7 @@ class MCMailer
     /**
      * Convert params to multipart format
      */
-    protected function paramsToMultipart($params, $prefix = '')
+    protected function paramsToMultipart(array $params, string $prefix = '')
     {
         $multipart = [];
 
