@@ -1,7 +1,7 @@
 {
     "name": "mckit/mc-mailer-sdk-php",
     "description": "The library for MC Mailer",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "type": "library",
     "license": "MIT",
     "autoload": {
